@@ -24,10 +24,12 @@ public class Service {
     public Date getServiceDate() { return serviceDate; }
     public void setServiceDate(Date serviceDate) { this.serviceDate = serviceDate; }
 
-    public void printInfo() {
-        System.out.println("Service: " + serviceName);
-        System.out.println("Price: " + price);
-        System.out.print("Date: ");
-        serviceDate.printInfo();
+    @Override
+    public String toString() {
+        return "Service{" +
+                "serviceName='" + serviceName + '\'' +
+                ", price=" + price +
+                ", serviceDate=" + serviceDate +
+                '}';
     }
 }

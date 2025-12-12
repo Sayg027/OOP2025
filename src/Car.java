@@ -30,35 +30,29 @@ public class Car {
     public Person getOwner() { return owner; }
     public void setOwner(Person owner) { this.owner = owner; }
 
-    public void addService(Service service) {
-        services.add(service);
-    }
+    public void addService(Service service) { services.add(service); }
 
     public double getTotalServiceCost() {
         double sum = 0;
-        for (Service s : services) {
-            sum += s.getPrice();
-        }
+        for (Service s : services) sum += s.getPrice();
         return sum;
     }
 
-    public void printFullInfo() {
-        System.out.println("Model: " + model);
-        System.out.println("Type: " + carType);
-        System.out.println("Owner:");
-        owner.printInfo();
-        System.out.println("Services:");
-        for (Service s : services) {
-            s.printInfo();
-            System.out.println();
-        }
+    public String shortInfo() {
+        return "CarShort{" +
+                "model='" + model + '\'' +
+                ", ownerName='" + owner.getName() + " " + owner.getSurname() + '\'' +
+                ", totalCost=" + getTotalServiceCost() +
+                '}';
     }
 
-    public void printShortInfo() {
-        System.out.println(
-                "Model: " + model +
-                        ", Owner: " + owner.getName() +
-                        ", Total services cost: " + getTotalServiceCost()
-        );
+    @Override
+    public String toString() {
+        return "Car{" +
+                "model='" + model + '\'' +
+                ", carType=" + carType +
+                ", owner=" + owner +
+                ", services=" + services +
+                '}';
     }
 }

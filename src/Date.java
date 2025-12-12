@@ -24,8 +24,8 @@ public class Date {
     public int getYear() { return year; }
     public void setYear(int year) { this.year = year; }
 
-    public void printInfo() {
-        System.out.printf("%02d.%02d.%04d%n", day, month, year);
+    @Override
+    public String toString() {
+        return String.format("%02d.%02d.%04d", day, month, year);
     }
 }
-
